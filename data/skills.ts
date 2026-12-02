@@ -476,13 +476,18 @@ export const skills: SkillNode[] = [
   },
 ];
 
+export interface ExperiencePointGroup {
+  label: string;
+  points: string[];
+}
+
 export interface ExperienceEntry {
   role: string;
   org: string;
   orgDetail?: string;
   period: string;
   mode?: string;
-  points?: string[];
+  points?: (string | ExperiencePointGroup)[];
 }
 
 export interface IdentityAxis {
@@ -532,7 +537,14 @@ export const identityAxes: IdentityAxis[] = [
         points: [
           "Turned UI/UX designs into responsive, cross-device interfaces for admin dashboards and customer-facing websites.",
           "Worked on ASP.NET projects, including frontend work with Blazor.",
-          "Helped build SmartMind, the educational platform of Smart Mind Group, a Kuwaiti education company: frontend components, backend API integration, and the learner experience.",
+          {
+            label: "SmartMind - educational platform by Smart Mind Group, Kuwait",
+            points: [
+              "Designed and built the student management dashboard and the platform's admin dashboard",
+              "Developed the student exams and quizzes experience",
+              "Delivered frontend components and integrated backend APIs across the site",
+            ],
+          },
         ],
       },
       {

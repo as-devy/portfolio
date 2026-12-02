@@ -126,15 +126,40 @@ export function Pillars() {
                     </p>
                     {entry.points ? (
                       <ul className="mt-4 space-y-3 text-base leading-relaxed text-[color:var(--ink-soft)]">
-                        {entry.points.map((point) => (
-                          <li key={point} className="flex gap-4">
-                            <span
-                              aria-hidden
-                              className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
+                        {entry.points.map((point) =>
+                          typeof point === "string" ? (
+                            <li key={point} className="flex gap-4">
+                              <span
+                                aria-hidden
+                                className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
+                              />
+                              <span>{point}</span>
+                            </li>
+                          ) : (
+                            <li key={point.label}>
+                              <div className="flex gap-4">
+                                <span
+                                  aria-hidden
+                                  className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
+                                />
+                                <span className="font-medium text-[color:var(--ink)]">
+                                  {point.label}
+                                </span>
+                              </div>
+                              <ul className="mt-2 space-y-2 pl-10 text-sm">
+                                {point.points.map((sub) => (
+                                  <li key={sub} className="flex gap-3">
+                                    <span
+                                      aria-hidden
+                                      className="mt-[0.7em] h-px w-4 shrink-0 bg-[color:var(--ink-faint)]"
+                                    />
+                                    <span>{sub}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </li>
+                          ),
+                        )}
                       </ul>
                     ) : null}
                   </div>
