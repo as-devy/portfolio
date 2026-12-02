@@ -501,6 +501,12 @@ export const identityAxes = [
     lead: "Algorithms under pressure.",
     copy: "I train competitive programming through ICPC, which keeps my thinking structured: break the problem down, find the simplest approach that works, then make it fast.",
   },
+  {
+    id: "experience",
+    title: "Past experience",
+    lead: "Real products for real clients.",
+    copy: "Front-End Developer at Albait Design For Software Solutions, a Kuwait-based software company (Jul 2023 to Mar 2025, remote). I turned UI/UX designs into responsive, cross-device interfaces for admin dashboards and customer-facing websites. Worked on ASP.NET projects, including frontend work with Blazor. Helped build SmartMind, the educational platform of Smart Mind Group, a Kuwaiti education company: frontend components, backend API integration, and the learner experience.",
+  },
 ] as const;
 
 export function getSkillById(id: string): SkillNode | undefined {

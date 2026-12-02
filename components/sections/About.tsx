@@ -1,4 +1,3 @@
-import { Experience } from "@/components/about/Experience";
 import { Manifesto } from "@/components/about/Manifesto";
 import { Pillars } from "@/components/about/Pillars";
 
@@ -12,9 +11,6 @@ export function About() {
         </p>
         <div className="mt-10 md:mt-16">
           <Manifesto />
-        </div>
-        <div className="mt-24 md:mt-36">
-          <Experience />
         </div>
         <div className="mt-24 pb-10 md:mt-40">
           <Pillars />
