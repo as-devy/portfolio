@@ -213,20 +213,8 @@ export const skills: SkillNode[] = [
     group: "quality",
     icon: "testing",
     description: "Unit and component tests that lock in UI behavior as the product evolves.",
-    related: ["react", "ts", "next", "web-vitals"],
+    related: ["react", "ts", "next"],
     map: { x: 38, y: 80 },
-  },
-  {
-    id: "web-vitals",
-    label: "Web Performance",
-    category: "frontend",
-    layer: "frontend",
-    role: "Performance",
-    group: "quality",
-    icon: "performance",
-    description: "Measuring and improving load, interactivity, and visual stability in real UIs.",
-    related: ["next", "react", "testing-fe"],
-    map: { x: 38, y: 90 },
   },
 
   // Backend
