@@ -102,6 +102,19 @@ export function Pillars() {
             <p className="mt-6 max-w-lg text-base leading-relaxed text-[color:var(--ink-soft)]">
               {axis.copy}
             </p>
+            {"points" in axis && axis.points ? (
+              <ul className="mt-5 max-w-lg space-y-3 text-base leading-relaxed text-[color:var(--ink-soft)]">
+                {axis.points.map((point) => (
+                  <li key={point} className="flex gap-4">
+                    <span
+                      aria-hidden
+                      className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </article>
         ))}
       </div>
