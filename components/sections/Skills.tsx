@@ -6,6 +6,7 @@ import { SkillIcon } from "@/components/about/SkillIcon";
 import { skillCategories, stackJourney } from "@/data/skills";
 import type { SkillNode } from "@/types";
 import { cn } from "@/lib/utils";
+import { CredentialBadge } from "./CredentialBadge";
 
 export function Skills({ skills }: { skills: SkillNode[] }) {
   const layers = stackJourney
@@ -48,6 +49,7 @@ export function Skills({ skills }: { skills: SkillNode[] }) {
                   {l.label}
                 </p>
                 <p className="mt-3 max-w-md text-sm text-muted">{l.blurb}</p>
+                {l.id === "frontend" && <CredentialBadge />}
               </div>
               <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 sm:grid-cols-3">
                 {l.items.map((s) => (
@@ -119,6 +121,7 @@ export function Skills({ skills }: { skills: SkillNode[] }) {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <p data-layer={layer.id} className="max-w-md text-sm leading-relaxed text-muted md:text-base">{layer.blurb}</p>
+                {layer.id === "frontend" && <CredentialBadge />}
                 <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-white/10 bg-white/10 sm:grid-cols-3">
                   {layer.items.map((s) => (
                     <li key={s.id} className="group flex flex-col justify-between gap-5 bg-[#070b14] p-4 transition-colors hover:bg-[#0c1424] md:min-h-[6.5rem]">
