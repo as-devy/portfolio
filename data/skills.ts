@@ -476,7 +476,24 @@ export const skills: SkillNode[] = [
   },
 ];
 
-export const identityAxes = [
+export interface ExperienceEntry {
+  role: string;
+  org: string;
+  orgDetail?: string;
+  period: string;
+  mode?: string;
+  points?: string[];
+}
+
+export interface IdentityAxis {
+  id: string;
+  title: string;
+  lead: string;
+  copy?: string;
+  entries?: ExperienceEntry[];
+}
+
+export const identityAxes: IdentityAxis[] = [
   {
     id: "fullstack",
     title: "Full-stack thinking",
@@ -505,12 +522,27 @@ export const identityAxes = [
     id: "experience",
     title: "Experience",
     lead: "Learning by building.",
-    copy: "Front-End Developer at Albait Design For Software Solutions, a Kuwait-based software company (Jul 2023 to Mar 2025, remote). I turned UI/UX designs into responsive, cross-device interfaces for admin dashboards and customer-facing websites. Worked on ASP.NET projects, including frontend work with Blazor. Helped build SmartMind, the educational platform of Smart Mind Group, a Kuwaiti education company: frontend components, backend API integration, and the learner experience.",
-    points: [
-      "Computer Science student at the Egyptian E-Learning University (EELU).",
+    entries: [
+      {
+        role: "Front-End Developer",
+        org: "Albait Design For Software Solutions",
+        orgDetail: "Kuwait-based software company",
+        period: "Jul 2023 – Mar 2025",
+        mode: "Remote",
+        points: [
+          "Turned UI/UX designs into responsive, cross-device interfaces for admin dashboards and customer-facing websites.",
+          "Worked on ASP.NET projects, including frontend work with Blazor.",
+          "Helped build SmartMind, the educational platform of Smart Mind Group, a Kuwaiti education company: frontend components, backend API integration, and the learner experience.",
+        ],
+      },
+      {
+        role: "Computer Science Student",
+        org: "Egyptian E-Learning University (EELU)",
+        period: "2026 – Present",
+      },
     ],
   },
-] as const;
+];
 
 export function getSkillById(id: string): SkillNode | undefined {
   return skills.find((skill) => skill.id === id);

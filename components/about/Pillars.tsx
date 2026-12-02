@@ -99,21 +99,47 @@ export function Pillars() {
             <p className="serif mt-4 text-[clamp(2.1rem,4.6vw,3.9rem)] italic leading-[1.02]">
               {axis.lead}
             </p>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[color:var(--ink-soft)]">
-              {axis.copy}
-            </p>
-            {"points" in axis && axis.points ? (
-              <ul className="mt-5 max-w-lg space-y-3 text-base leading-relaxed text-[color:var(--ink-soft)]">
-                {axis.points.map((point) => (
-                  <li key={point} className="flex gap-4">
-                    <span
-                      aria-hidden
-                      className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
-                    />
-                    <span>{point}</span>
-                  </li>
+            {axis.copy ? (
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-[color:var(--ink-soft)]">
+                {axis.copy}
+              </p>
+            ) : null}
+            {axis.entries ? (
+              <div className="mt-8 max-w-xl space-y-10">
+                {axis.entries.map((entry) => (
+                  <div
+                    key={entry.role}
+                    className="border-l-2 border-[color:var(--ink-faint)] pl-6"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                      <h4 className="serif text-xl italic leading-snug md:text-2xl">
+                        {entry.role}
+                      </h4>
+                      <span className="mono-label text-[color:var(--ink-soft)]">
+                        {entry.period}
+                        {entry.mode ? ` · ${entry.mode}` : ""}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-[color:var(--ink-soft)]">
+                      {entry.org}
+                      {entry.orgDetail ? `, ${entry.orgDetail}` : ""}
+                    </p>
+                    {entry.points ? (
+                      <ul className="mt-4 space-y-3 text-base leading-relaxed text-[color:var(--ink-soft)]">
+                        {entry.points.map((point) => (
+                          <li key={point} className="flex gap-4">
+                            <span
+                              aria-hidden
+                              className="mt-[0.7em] h-px w-6 shrink-0 bg-[color:var(--ink-faint)]"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
                 ))}
-              </ul>
+              </div>
             ) : null}
           </article>
         ))}
