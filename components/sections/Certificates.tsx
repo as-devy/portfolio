@@ -27,8 +27,14 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
       document.body.style.overflow = "";
       // Locking the body can drop the scroll position (Safari, some mobile
       // browsers), which threw the page back to the hero on close. Restore the
-      // exact position and focus the tile without letting the browser scroll.
+      // exact position instantly (html has scroll-behavior: smooth, which would
+      // otherwise animate the whole way back down) and focus the tile without
+      // letting the browser scroll to it.
+      const html = document.documentElement;
+      const previous = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
       window.scrollTo(0, y);
+      html.style.scrollBehavior = previous;
       opener.current?.focus({ preventScroll: true });
     };
   }, [open]);
