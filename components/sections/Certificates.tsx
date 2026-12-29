@@ -11,10 +11,12 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
   const [open, setOpen] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const lockedAt = useRef(0);
 
   useEffect(() => {
     if (open === null) return;
-    closeRef.current?.focus();
+    const y = lockedAt.current;
+    closeRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
     };
@@ -23,7 +25,11 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      opener.current?.focus();
+      // Locking the body can drop the scroll position (Safari, some mobile
+      // browsers), which threw the page back to the hero on close. Restore the
+      // exact position and focus the tile without letting the browser scroll.
+      window.scrollTo(0, y);
+      opener.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -48,12 +54,13 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
                 type="button"
                 onClick={(e) => {
                   opener.current = e.currentTarget;
+                  lockedAt.current = window.scrollY;
                   setOpen(i);
                 }}
                 aria-haspopup="dialog"
                 className="cert-tile group flex h-full w-full flex-col overflow-hidden border border-[color:var(--ink-faint)] bg-[#101624] text-left text-[color:var(--ink)]"
               >
-                <span className={cn("relative block w-full overflow-hidden border-b border-[color:var(--ink)] bg-white", i === 0 ? "aspect-[4/3] md:aspect-auto md:min-h-[18rem] md:flex-1" : "aspect-[4/3]")}>
+                <span className={cn("relative block w-full overflow-hidden border-b border-[color:var(--ink)] cert-plate", i === 0 ? "aspect-[4/3] md:aspect-auto md:min-h-[18rem] md:flex-1" : "aspect-[4/3]")}>
                   <Image
                     src={cert.image}
                     alt=""
@@ -104,7 +111,7 @@ export function Certificates({ certificates }: { certificates: Certificate[] }) 
               <X className="h-4 w-4" />
             </button>
             <div className="grid md:grid-cols-[1.1fr_1fr]">
-              <div className="relative aspect-[4/3] border-b border-[color:var(--ink)] bg-white md:aspect-auto md:min-h-[24rem] md:border-b-0 md:border-r">
+              <div className="relative aspect-[4/3] border-b border-[color:var(--ink)] cert-plate md:aspect-auto md:min-h-[24rem] md:border-b-0 md:border-r">
                 <Image src={c.image} alt={`${c.title}, ${c.issuer}`} fill sizes="(min-width:768px) 55vw, 100vw" className="object-contain p-3" />
               </div>
               <div className="p-6 pb-12 md:p-9">

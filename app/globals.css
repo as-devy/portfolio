@@ -1531,6 +1531,16 @@ textarea.field {
     linear-gradient(90deg, rgba(232, 237, 247, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
+.cert-plate {
+  background-color: var(--paper, #0b101b);
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), transparent 46%),
+    radial-gradient(120% 85% at 50% -10%, rgba(34, 211, 238, 0.09), transparent 62%),
+    linear-gradient(rgba(232, 237, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 237, 247, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  background-position: center;
+}
 .cert-tile {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s;
 }
