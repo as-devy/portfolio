@@ -1,52 +1,55 @@
 [
-{
-  "id": "cs50x",
-  "title": "CS50x: Introduction to Computer Science",
-  "issuer": "HarvardX",
-  "date": "2026",
-  "summary": "Completed Harvard's introduction to computer science, building a broad foundation across algorithms, data structures, abstraction, and software development.",
-  "effort": "HarvardX computer science course",
-  "highlights": [
-    "Algorithms and computational problem solving",
-    "Data structures and memory management",
-    "C, Python, SQL, HTML, CSS, and JavaScript",
-    "Web application development with Flask"
-  ],
-  "skills": [
-    "C",
-    "Python",
-    "SQL",
-    "Algorithms",
-    "Data structures",
-    "Web development"
-  ],
-  "image": "/certificates/CS50x.png",
-  "verificationUrl": "https://cs50.harvard.edu/certificates/84458d91-6b33-4562-ac12-1a00cc9c53d8"
-},
-{
-  "id": "meta-frontend-developer",
-  "title": "Meta Front-End Developer",
-  "issuer": "Meta · Coursera",
-  "date": "2025",
-  "summary": "Completed Meta's front-end development program, covering responsive interfaces, React applications, version control, and production-minded web development.",
-  "effort": "Meta Professional Certificate",
-  "highlights": [
-    "Responsive layouts with HTML and CSS",
-    "Interactive interfaces with JavaScript",
-    "React components and application development",
-    "Version control and front-end project workflows"
-  ],
-  "skills": [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Responsive design",
-    "Git"
-  ],
-  "image": "/certificates/meta-frontend-developer.png",
-  "verificationUrl": "https://www.coursera.org/account/accomplishments/professional-cert/1K65LAEQDAZV"
-},
+  {
+    "id": "meta-fullstack-developer",
+    "title": "Meta Full Stack Developer",
+    "issuer": "Meta · Coursera",
+    "date": "December 2026",
+    "summary": "Completed Meta's full-stack professional program: responsive interfaces and React on the front end, then Python, Django, relational databases and production APIs on the back end.",
+    "effort": "Meta Professional Certificate",
+    "highlights": [
+      "Responsive interfaces with HTML, CSS and React",
+      "Advanced React patterns and application state",
+      "Back-end APIs with Python and Django REST framework",
+      "Relational data modelling and SQL",
+      "Version control and end-to-end project delivery"
+    ],
+    "skills": [
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Python",
+      "Django",
+      "REST APIs",
+      "SQL"
+    ],
+    "image": "/certificates/meta-fullstack-developer.png",
+    "verificationUrl": "https://www.coursera.org/account/accomplishments/professional-cert/7NB9QUIXGJO7"
+  },
+  {
+    "id": "cs50x",
+    "title": "CS50x: Introduction to Computer Science",
+    "issuer": "HarvardX",
+    "date": "2026",
+    "summary": "Completed Harvard's introduction to computer science, building a broad foundation across algorithms, data structures, abstraction, and software development.",
+    "effort": "HarvardX computer science course",
+    "highlights": [
+      "Algorithms and computational problem solving",
+      "Data structures and memory management",
+      "C, Python, SQL, HTML, CSS, and JavaScript",
+      "Web application development with Flask"
+    ],
+    "skills": [
+      "C",
+      "Python",
+      "SQL",
+      "Algorithms",
+      "Data structures",
+      "Web development"
+    ],
+    "image": "/certificates/CS50x.png",
+    "verificationUrl": "https://cs50.harvard.edu/certificates/84458d91-6b33-4562-ac12-1a00cc9c53d8"
+  },
   {
     "id": "fcc-frontend-libraries",
     "title": "Front End Development Libraries",
