@@ -1,4 +1,4 @@
-const CREDENTIAL_URL = "https://www.coursera.org/account/accomplishments/specialization/1K65LAEQDAZV";
+const CREDENTIAL_URL = "https://www.coursera.org/account/accomplishments/professional-cert/7NB9QUIXGJO7";
 
 export function CredentialBadge() {
   return (
@@ -14,7 +14,7 @@ export function CredentialBadge() {
       </svg>
       <span className="flex flex-col">
         <span className="mono-label !text-[0.58rem] text-subtle">Credential</span>
-        <span className="text-sm font-medium text-foreground">Meta Certified Front-End Developer</span>
+        <span className="text-sm font-medium text-foreground">Meta Certified Full Stack Developer</span>
       </span>
       <span className="text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">&#8599;</span>
     </a>
